@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      // 1. Lưu dữ liệu trên LocalStorage
+      // Note: Dữ liệu bắt buộc được lưu trữ dưới dạng chuỗi
+      // Nếu dữ liệu được lưu trên local có dạng object, array thì bắt buộc phải chuyển đổi về kiểu json
+      localStorage.setItem("userName", "Nguyễn Văn A");
+      localStorage.setItem("address", "Hà Nội, VN");
+      localStorage.setItem("age", 20);
+
+      const users = [
+        {
+          id: 1,
+          name: "Nam",
+        },
+      ];
+      // Cách chuyển đổi từ dạng JS sang dạng json
+      console.log("user:", JSON.stringify(users));
+
+      localStorage.setItem("user", JSON.stringify(users));
+
+      // Note: Nếu khi lưu dữ liệu mà bị trùng key nhưng khác value, thì JS sẽ lấy giá trị được khai báo sau
+      localStorage.setItem("age:", 30);
+
+      // 2. Đọc dữ liệu từ LocalStorage
+      console.log("userName: ", localStorage.getItem("userName"));
+      console.log("ages: ", localStorage.getItem("ages")); // null do trên local không tồn tại key là ages
+
+      console.log("users: ", localStorage.getItem("users"));
+
+      // Chuyển dữ liệu từ kiểu JSON sang kiểu dữ liệu JS
+      console.log("user: ", JSON.parse(localStorage.getItem("users")));
+
+      // 3. Xóa dữ liệu localStorage
+
+      // 4. Xóa tất cả dữ liệu khỏi localStorage
+    </script>
+  </body>
+</html>

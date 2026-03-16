@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div>
+      <input placeholder="Nhập tên công việc" type="text" />
+      <button>Thêm</button>
+    </div>
+
+    <ul>
+      <li>
+        <input type="checkbox" name="" id="" />
+        <span>Quét nhà</span>
+        <button>Sửa</button>
+        <button>Xóa</button>
+      </li>
+      <br />
+      <li>
+        <input type="checkbox" name="" id="" />
+        <span>Giặt quần áo</span>
+        <button>Sửa</button>
+        <button>Xóa</button>
+      </li>
+    </ul>
+
+    <script>
+      //   Các chức năng cần làm
+      //   1. Thêm công việc
+      //   2. Hiển thị danh sách
+      //   3. Sửa tên công việc
+      //   4. Xóa công việc
+      //   5. Đánh dấu hoàn thành công việc
+      //   6. Thống kê số lượng công việc hoàn thành
+
+      const jobs = [
+        {
+          id: 1,
+          name: "Quét nhà",
+          status: false,
+        },
+        {
+          id: 1,
+          name: "Giặt quần áo",
+          status: true,
+        },
+      ];
+      const renderDatas = () => {
+        jobs.forEach((job) => {
+          console.log("job:");
+        });
+      };
+
+      // Hàm hiển thị danh sách công việc
+      const renderData = () => {
+        const ulElement = document.querySelector("ul");
+        ulElement.innerHTML = "";
+        jobs.forEach((job) => {
+          const liElement = document.createElement("li");
+          const checkboxElement = document.createElement("input");
+          checkboxElement.type = "checkbox";
+          checkboxElement.checked = job.status;
+          const spanElement = document.createElement("span");
+          spanElement.textContent = job.name;
+          const editButton = document.createElement("button");
+          editButton.textContent = "Sửa";
+          const deleteButton = document.createElement("button");
+          deleteButton.textContent = "Xóa";
+
+          liElement.appendChild(checkboxElement);
+          liElement.appendChild(spanElement);
+          liElement.appendChild(editButton);
+          liElement.appendChild(deleteButton);
+          ulElement.appendChild(liElement);
+        });
+      };
+      // Hàm thêm công việc
+      const addJob = (jobName) => {
+        const newJob = {
+          id: jobs.length + 1,
+          name: jobName,
+          status: false,
+        };
+        jobs.push(newJob);
+        renderData();
+      };
+      const addButton = document.querySelector("button");
+      addButton.addEventListener("click", () => {
+        const inputElement = document.querySelector("input[type='text']");
+        const jobName = inputElement.value.trim();
+        if (jobName) {
+          addJob(jobName);
+          inputElement.value = "";
+        }
+      });
+      // Sửa tên công việc
+      const editJob = (id, newName) => {
+        const job = jobs.find((job) => job.id === id);
+        if (job) {
+          job.name = newName;
+          renderData();
+        }
+      };
+      // Xóa công việc
+      const deleteJob = (id) => {
+        const jobIndex = jobs.findIndex((job) => job.id === id);
+        if (jobIndex !== -1) {
+          jobs.splice(jobIndex, 1);
+          renderData();
+        }
+      };
+      // Đánh dấu hoàn thành công việc
+      const toggleJobStatus = (id) => {
+        const job = jobs.find((job) => job.id === id);
+        if (job) {
+          job.status = !job.status;
+          renderData();
+        }
+      };
+      // Thống kê số lượng công việc hoàn thành
+      const countCompletedJobs = () => {
+        return jobs.filter((job) => job.status).length;
+      };
+      renderData();
+      document.querySelector("ul").addEventListener("click", (event) => {
+        if (event.target.tagName === "BUTTON") {
+          const liElement = event.target.closest("li");
+          const jobId = parseInt(liElement.dataset.id);
+          if (event.target.textContent === "Sửa") {
+            const newName = prompt("Nhập tên công việc mới:");
+            if (newName) {
+              editJob(jobId, newName);
+            }
+          } else if (event.target.textContent === "Xóa") {
+            v;
+            deleteJob(jobId);
+          }
+        } else if (event.target.type === "checkbox") {
+          const liElement = event.target.closest("li");
+          const jobId = parseInt(liElement.dataset.id);
+          toggleJobStatus(jobId);
+        }
+      });
+    </script>
+  </body>
+</html>
